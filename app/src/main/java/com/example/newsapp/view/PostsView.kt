@@ -12,6 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.example.newsapp.view_model.PostViewModel
 
@@ -34,8 +35,11 @@ fun PostsView(viewModel: PostViewModel) {
 
                 ) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    Text(text = post.title)
-                    Text(text = post.body)
+                    post.description?.let {
+                        Text(text = it,
+                            color = Color.Black)
+                    }
+                    Text(text = post.name,color=Color.Red)
                     Text(text = post.id.toString())
                 }
 

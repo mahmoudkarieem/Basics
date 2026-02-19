@@ -6,7 +6,7 @@ import retrofit2.http.GET
 interface PostApi {
 
 
-    @GET("posts")
+    @GET("users/google/repos")
     suspend fun getPosts(): List<Post>
 
 
